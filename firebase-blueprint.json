@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Information about a client project lead, including contact details and configuration specifications.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Full name of the client"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company name of the client"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the client"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone or WhatsApp number of the client"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country of residence"
+        },
+        "city": {
+          "type": "string",
+          "description": "City of residence"
+        },
+        "projectType": {
+          "type": "string",
+          "description": "The category/type of website requested"
+        },
+        "budgetRange": {
+          "type": "string",
+          "description": "Estimated or selected budget range"
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Requested timeline for delivery"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed project requirements or contact preference details"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred communication language (ar, fr, en)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Where the lead was created (e.g. 'Pricing Calculator', 'Direct Order Form')"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "contacted", "in_progress", "completed", "cancelled"],
+          "description": "The current status of the lead"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of creation"
+        }
+      },
+      "required": ["fullName", "email", "phoneNumber", "projectType"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Individual client leads submitted through website forms"
+    }
+  }
+}
